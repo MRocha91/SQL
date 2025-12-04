@@ -112,3 +112,27 @@ FROM BIT_DB.JanSales
 GROUP BY product
 ORDER BY revenue desc 
 LIMIT 1
+
+14). This query looks for dates in February between '02/13/19 00:00' AND '02/18/19 00:00'
+SELECT orderdate
+FROM BIT_DB.FebSales
+WHERE orderdate between '02/13/19 00:00' AND '02/18/19 00:00'
+
+15). Only retrieve employee IDs that start with ‘14’, have a single character after ‘14’, and end with ‘9’.
+SELECT employee_ID
+FROM employees
+WHERE employee_ID LIKE '14_9'
+
+16). Find all the orderID's in MarSales from BIT_DB where the orderID has the characters ‘16’ in the beginning, followed by one unknown character, then a ‘0’, and any number of characters for the rest.
+SELECT orderID
+FROM BIT_DB.MarSales
+WHERE orderID LIKE '16_0%';
+
+
+
+
+
+
+
+
+
