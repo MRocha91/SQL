@@ -21,7 +21,7 @@
 
     Both queries will achieve the same results but the first one is more efficient. 
 
-    SELECT customers.CustomerId, 
+    SELECT 
     customers.firstname || ' ' || customers.lastname AS Full_Name, (This line was used so that it appears as "First Name followed by a space, Last Name" as opposed to having two different columns it creates one.)
     invoices.InvoiceId, invoices.InvoiceDate, customers.Country
     FROM chinook.customers
