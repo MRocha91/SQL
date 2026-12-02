@@ -1,6 +1,5 @@
 # <ins>Marcus' SQL Portfolio</ins>
 
-### # Marcus' SQL Portfolio
 
 Welcome to my SQL portfolio! This repository contains examples of my SQL projects, queries, and database analysis that demonstrate my expertise in SQL and data analytics.
 
