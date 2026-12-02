@@ -201,3 +201,16 @@ INNER JOIN reservations ON
 vips.member_id = reservations.member_id
 WHERE reservations.welcome_rsvp = 0 OR reservations.dinner_rsvp = 0
 ;
+
+Query with a Subquery: Find VIPs staying at the hotel with the most reservations.
+SELECT v.first_name, v.last_name, h.hotel_name
+FROM vips v
+JOIN reservations r ON v.member_id = r.member_id
+JOIN hotels h ON r.hotel = h.hotel_id
+WHERE r.hotel = (
+    SELECT hotel 
+    FROM reservations 
+    GROUP BY hotel 
+    ORDER BY COUNT(*) DESC 
+    LIMIT 1
+);
