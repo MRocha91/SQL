@@ -5,11 +5,10 @@ Welcome to my SQL portfolio! This repository contains examples of my SQL project
 
 ## Technical Skills
 
-- SQL
+- SQL (SQLite)
 - Database querying and filtering
 - Data manipulation and analysis
-- Relational database management
-- SQL (SQLite)
+- Relational database management- 
 - Aggregate functions and data grouping
 - Multi-table queries
 
