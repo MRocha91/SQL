@@ -1,5 +1,27 @@
 # <ins>Marcus' SQL Portfolio</ins>
 
-### Welcome to my SQL portfolio! This code repository contains examples of my SQL projects, queries, and database designs that showcase my expertise in SQL and data analysis. Feel free to take a look and reach out if you have any questions.
+### # Marcus' SQL Portfolio
 
+Welcome to my SQL portfolio! This repository contains examples of my SQL projects, queries, and database analysis that demonstrate my expertise in SQL and data analytics.
+
+## Technical Skills
+
+- SQL
+- Database querying and analysis
+- Data manipulation and aggregation
+- Relational database management
+
+## Projects
+
+### SQL Projects
+
+- [Chinook Digital Media Store – SQL Analysis]
+- [Netflix Database Analysis]
+- [Customer & Order Analytics]
+- [Climate Conference Analysis]
+- [Fortune 500 Analysis]
+- [Spotify Analytics]
+- [Superstore Database]
+
+Feel free to explore my projects and reach out if you have any questions.
 
