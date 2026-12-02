@@ -1,16 +1,32 @@
-# Here are potential answers to the example questions in the final SQL project. 
-# Note that there are often multiple ways to write SQL to come up with the same answer. 
-# Some alternatives will be provided with explanation. 
+# Chinook Digital Media Store – SQL Analysis
+
+This project explores the Chinook digital media store database through a series of SQL queries designed to answer business-related questions.
+
+Multiple SQL approaches can often be used to reach the same result. Where applicable, alternative solutions are provided along with explanations of their differences.
+
+## SQL Skills Demonstrated
+
+- SELECT statements and filtering (WHERE)
+- Sorting and limiting results (ORDER BY, LIMIT)
+- Joins (INNER JOIN, LEFT JOIN)
+- Aggregate functions (COUNT, SUM)
+- Grouping data (GROUP BY)
+- Removing duplicates (DISTINCT)
+- String concatenation and aliases
+- Date filtering
+- Multi-table relational queries
+
+## SQL Queries 
 
 
 1). Show Customers (their full names, customer ID, and country) who are not in the US. 
-    SELECT customerID, FirstName,LastName,Country
+    SELECT FirstName, LastName, CustomerID, Country
     FROM chinook.customers
     WHERE country <> 'USA'; (Note : either <> or != can be used here)
 
 2). Show only the Customers from Brazil.
     SELECT * FROM chinook.customers 
-    WHERE Country = 'Brazil' ;
+    WHERE Country = 'Brazil';
 
 3). Find the Invoices of customers who are from Brazil. The resulting table should show the customer's full name, Invoice ID, Date of the invoice, and billing country.
     SELECT customers.FirstName, customers.LastName, invoices.InvoiceId, invoices.BillingCountry, invoices.InvoiceDate
@@ -19,19 +35,9 @@
     ON  invoices.CustomerId = customers.CustomerId
     WHERE invoices.BillingCountry = 'Brazil';
 
-    Both queries will achieve the same results but the first one is more efficient. 
-
-    SELECT 
-    customers.firstname || ' ' || customers.lastname AS Full_Name, (This line was used so that it appears as "First Name followed by a space, Last Name" as opposed to having two different columns it creates one.)
-    invoices.InvoiceId, invoices.InvoiceDate, customers.Country
-    FROM chinook.customers
-    INNER JOIN invoices 
-    ON customers.CustomerId = invoices.CustomerId
-    WHERE customers.country = 'Brazil';    
-
 4). Show the Employees who are Sales Agents.
     SELECT * FROM chinook.Employees
-    WHERE Title = 'Sales Support Agent' ;
+    WHERE Title = 'Sales Support Agent';
 
 5). Find a unique/distinct list of billing countries from the Invoice table.
     SELECT DISTINCT BillingCountry
@@ -43,9 +49,9 @@
     JOIN chinook.customers 
     ON customers.SupportRepId = employees.EmployeeId
     JOIN chinook.Invoices 
-    ON Invoices.CustomerId = customers.CustomerId;
+    ON invoices.CustomerId = customers.CustomerId;
 
-    Both achieve the same result, this is just preference. 
+    (Alternative Answer): Both queries retrieve the same invoice records. The difference is how the employee's name is displayed and how table aliases are used.
   
     SELECT emp.LastName, emp.Firstname, inv.InvoiceId
     FROM chinook.Employees emp 
@@ -53,11 +59,14 @@
     JOIN chinook.Invoices Inv ON Inv.CustomerId = cust.CustomerId;    
 
 7). Show the Invoice Total, Customer name, Country, and Sales Agent name for all invoices and customers.
-    SELECT emp.LastName AS employeeLastName, emp.Firstname AS employeeFirstName, 
-    cust.FirstName AS customerFirstName, cust.LastName AS customerLastName, cust.Country AS customerCountry, inv.total AS Invoice_Total
+    SELECT
+    emp.FirstName || ' ' || emp.LastName AS SalesAgent,
+    cust.FirstName || ' ' || cust.LastName AS CustomerName,
+    cust.Country AS CustomerCountry,
+    inv.Total AS InvoiceTotal
     FROM chinook.employees emp 
     JOIN chinook.Customers cust ON cust.SupportRepId = emp.EmployeeId
-    JOIN chinook.Invoices Inv ON Inv.CustomerId = cust.CustomerId;
+    JOIN chinook.Invoices inv ON inv.CustomerId = cust.CustomerId;
 
 8). How many Invoices were there in 2009?
     SELECT COUNT(*) AS Total_Invoices
@@ -70,10 +79,10 @@
     WHERE InvoiceDate BETWEEN '2009-01-01' AND '2009-12-31';
 
 10). Write a query that includes the purchased track name with each invoice line ID.
-    SELECT tracks.Name, invoice_items.InvoiceLineId
-    FROM chinook.invoice_items 
-    JOIN chinook.tracks 
-    ON invoice_items.TrackId = tracks.TrackId;
+    SELECT t.Name, i.InvoiceLineId
+    FROM chinook.Invoice_items i
+    JOIN chinook.Tracks t 
+    ON i.TrackId = t.TrackId;
 
 11). Write a query that includes the purchased track name AND artist name with each invoice line ID.
     SELECT ar.name as Artist, t.Name as Track, i.InvoiceLineId
@@ -96,7 +105,6 @@
     on g.GenreId = t.GenreId;
 
 
-
 13). Show the total sales made by each sales agent.
     SELECT emp.FirstName, emp.LastName,
     ROUND(SUM(Inv.Total), 2) as 'Total Sales' 
@@ -114,7 +122,7 @@
 
 14). Which sales agent made the most dollars in sales in 2009?
     SELECT emp.FirstName, emp.LastName,
-    ROUND(SUM(Inv.Total), 2) as 'Total Sales' 
+    ROUND(SUM(Inv.Total), 2) as TotalSales 
     FROM chinook.Employees emp
 
     JOIN chinook.Customers cust 
@@ -126,6 +134,6 @@
     WHERE emp.Title = 'Sales Support Agent' 
     AND Inv.InvoiceDate LIKE '2009%' 
     GROUP BY emp.FirstName
-    ORDER BY 'Total Sales'  DESC LIMIT 1;
+    ORDER BY TotalSales  DESC LIMIT 1;
 
     
